@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>הכל על לולאת for ב-Java</title>
+‎    <!-- קישור ל-Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+‎    <!-- קישור לגופנים של גוגל -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700&display=swap" rel="stylesheet">
+‎    <!-- קישור לקובץ העיצוב החיצוני -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="min-h-screen text-white antialiased">
+    <div class="sunset-gradient">
+        <div class="container mx-auto px-4 py-12 text-center">
+            <h1 class="text-4xl md:text-6xl font-bold mb-2">לולאת for ב-Java</h1>
+            <p class="text-lg md:text-xl text-gray-200">המדריך המלא להבנת אחת הלולאות החשובות ביותר</p>
+        </div>
+    </div>
+
+    <main class="container mx-auto p-4 md:p-8">
+
+        <!-- Section 1: Why use for loop -->
+        <section id="why-use" class="mb-12">
+            <h2 class="text-3xl font-bold mb-6 text-center text-orange-400">1. למה ומתי נשתמש בלולאת for?</h2>
+            <div class="glass-card rounded-xl p-6 md:p-8 shadow-lg flex flex-col md:flex-row items-center gap-6">
+                <div class="flex-shrink-0">
+                    <svg class="w-24 h-24 text-purple-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0h18M-4.5 12.75h.008v.008h-.008v-.008Z" />
+                    </svg>
+                </div>
+                <div>
+                    <p class="text-lg text-gray-200">
+‎                        לולאת <strong>for</strong> היא הבחירה האידיאלית כאשר אנחנו יודעים <strong class="text-yellow-400">בדיוק כמה פעמים</strong> אנחנו רוצים לחזור על קטע קוד מסוים. המבנה שלה נועד לנהל "ספירה" באופן מסודר.
+                    </p>
+                    <ul class="list-disc list-inside mt-4 text-gray-300 space-y-2">
+                        <li><strong>לדוגמה:</strong> להדפיס את כל המספרים מ-1 עד 100.</li>
+                        <li><strong>לדוגמה:</strong> לעבור על כל 30 התלמידים בכיתה ולחשב את הממוצע שלהם.</li>
+                        <li><strong>לדוגמה:</strong> לחזור על אנימציה 5 פעמים בדיוק.</li>
+                    </ul>
+                    <p class="mt-4 text-gray-400">במצבים אלו, קל לנו להגדיר את נקודת ההתחלה, נקודת הסיום ואת גודל ה"צעד" בכל פעם.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Loop Structure -->
+        <section id="structure" class="mb-12">
+            <h2 class="text-3xl font-bold mb-6 text-center text-orange-400">2. מבנה הלולאה</h2>
+            <div class="glass-card rounded-xl p-6 md:p-8 shadow-lg">
+                <p class="mb-6 text-lg text-center text-gray-300">כך נראית לולאת for קלאסית. היא מורכבת מכותרת וגוף.</p>
+                <div class="code-block text-lg rounded-md p-4 font-mono">
+                    <div><span class="text-purple-400">for</span> (<span class="text-pink-400">קידום</span>; <span class="text-green-400">תנאי</span>; <span class="text-blue-400">אתחול</span>)</div>
+                    <div>{</div>
+                    <div class="pl-4"><span class="text-gray-500">// גוף הלולאה</span></div>
+                    <div class="pl-4"><span class="text-gray-500">// פקודות לביצוע חוזר</span></div>
+                    <div>}</div>
+                </div>
+                <div class="mt-8 text-center text-gray-400 text-sm">
+                    <p>שימו לב לנקודה-פסיק (;) המפרידה בין שלושת חלקי הכותרת.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Components Explanation -->
+        <section id="components" class="mb-12">
+            <h2 class="text-3xl font-bold mb-6 text-center text-orange-400">3. הסבר על רכיבי הלולאה</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Initialization Card -->
+                <div class="glass-card rounded-xl p-6 text-center">
+                    <div class="flex justify-center mb-4">
+                        <svg class="w-16 h-16 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"></path></svg>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-2 text-blue-400">אתחול (Initialization)</h3>
+                    <p class="text-gray-300">
+‎                        פעולה שמתבצעת <strong class="font-bold">פעם אחת בלבד</strong>, ממש לפני תחילת הלולאה. בדרך כלל משתמשים בה כדי להגדיר "מונה" ולהציב בו ערך התחלתי.
+                    </p>
+                </div>
+                <!-- Condition Card -->
+                <div class="glass-card rounded-xl p-6 text-center">
+                    <div class="flex justify-center mb-4">
+                        <svg class="w-16 h-16 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-2 text-green-400">תנאי (Condition)</h3>
+                    <p class="text-gray-300">
+‎                        ביטוי בוליאני (אמת/שקר) שנבדק <strong class="font-bold">לפני כל סיבוב</strong> של הלולאה. כל עוד התנאי מחזיר 'אמת', גוף הלולאה יתבצע. כשהוא מחזיר 'שקר', הלולאה מסתיימת.
+                    </p>
+                </div>
+                <!-- Increment Card -->
+                <div class="glass-card rounded-xl p-6 text-center">
+                    <div class="flex justify-center mb-4">
+                       <svg class="w-16 h-16 text-pink-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-2 text-pink-400">קידום (Update)</h3>
+                    <p class="text-gray-300">
+‎                        פעולה שמתבצעת <strong class="font-bold">בסוף כל סיבוב</strong>, אחרי שכל הפקודות בגוף הלולאה בוצעו. בדרך כלל מעדכנים כאן את המשתנה שמשמש לבדיקת התנאי.
+                    </p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Section 4: Execution Flow -->
+        <section id="flow" class="mb-12">
+            <h2 class="text-3xl font-bold mb-8 text-center text-orange-400">4. מהלך ביצוע הלולאה</h2>
+            <div class="relative flex flex-col items-center">
+                <div class="w-full grid grid-cols-1 md:grid-cols-5 gap-8 items-start">
+                    <!-- Start -->
+                    <div class="flow-step flex flex-col items-center text-center p-4">
+                        <div class="mb-3 rounded-full bg-blue-500/20 border-2 border-blue-400 text-blue-300 w-16 h-16 flex items-center justify-center font-bold text-2xl">1</div>
+                        <h4 class="font-semibold text-lg">אתחול</h4>
+                        <p class="text-sm text-gray-400">מתבצע פעם אחת בלבד!</p>
+                    </div>
+
+                    <!-- Condition -->
+                    <div class="flow-step flex flex-col items-center text-center p-4">
+                        <div class="mb-3 rounded-full bg-green-500/20 border-2 border-green-400 text-green-300 w-16 h-16 flex items-center justify-center font-bold text-2xl">2</div>
+                        <h4 class="font-semibold text-lg">בדיקת התנאי</h4>
+                        <p class="text-sm text-gray-400">האם התנאי 'אמת'?</p>
+                    </div>
+
+                    <!-- Body -->
+                    <div class="flow-step flex flex-col items-center text-center p-4">
+                        <div class="mb-3 rounded-full bg-orange-500/20 border-2 border-orange-400 text-orange-300 w-16 h-16 flex items-center justify-center font-bold text-2xl">3</div>
+                        <h4 class="font-semibold text-lg">ביצוע גוף הלולאה</h4>
+                        <p class="text-sm text-gray-400">רק אם התנאי התקיים</p>
+                    </div>
+                    
+                    <!-- Update -->
+                    <div class="flow-step flex flex-col items-center text-center p-4">
+                        <div class="mb-3 rounded-full bg-pink-500/20 border-2 border-pink-400 text-pink-300 w-16 h-16 flex items-center justify-center font-bold text-2xl">4</div>
+                        <h4 class="font-semibold text-lg">פעולת הקידום</h4>
+                        <p class="text-sm text-gray-400">עדכון משתנה הבקרה</p>
+                    </div>
+
+                    <!-- End -->
+                     <div class="flow-step flex flex-col items-center text-center p-4">
+                        <div class="mb-3 rounded-full bg-red-500/20 border-2 border-red-400 text-red-300 w-16 h-16 flex items-center justify-center font-bold text-2xl">סוף</div>
+                        <h4 class="font-semibold text-lg">סיום הלולאה</h4>
+                        <p class="text-sm text-gray-400">כשהתנאי 'שקר', ממשיכים מכאן</p>
+                    </div>
+                </div>
+                <p class="mt-8 text-lg text-purple-300 text-center">אחרי שלב 4 (קידום), חוזרים תמיד לשלב 2 (בדיקת התנאי) כדי להתחיל סיבוב חדש.</p>
+            </div>
+        </section>
+        
+        <!-- Section 5: Rules for Use -->
+        <section id="rules" class="mb-12">
+            <h2 class="text-3xl font-bold mb-6 text-center text-orange-400">5. כללים וטיפים חשובים</h2>
+            <div class="space-y-4 max-w-3xl mx-auto">
+                <div class="glass-card rounded-lg p-5 flex items-start space-x-4 space-x-reverse">
+                    <div class="flex-shrink-0">
+                        <svg class="w-8 h-8 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold">היזהרו מלולאה אינסופית!</h4>
+                        <p class="text-gray-300">ודאו שפעולת הקידום גורמת לתנאי להפוך ל'שקר' בשלב כלשהו. אם התנאי תמיד יישאר 'אמת', התוכנית שלכם תתקע בלולאה לנצח.</p>
+                    </div>
+                </div>
+                 <div class="glass-card rounded-lg p-5 flex items-start space-x-4 space-x-reverse">
+                    <div class="flex-shrink-0">
+                        <svg class="w-8 h-8 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold">טווח הכרה (Scope) של משתנים</h4>
+                        <p class="text-gray-300">אם מגדירים משתנה בחלק האתחול של הלולאה (למשל, <code>int i = 0</code>), הוא יהיה מוכר וזמין לשימוש רק בתוך אותה לולאה. לא ניתן לגשת אליו מחוץ לבלוק של הלולאה.</p>
+                    </div>
+                </div>
+                <div class="glass-card rounded-lg p-5 flex items-start space-x-4 space-x-reverse">
+                    <div class="flex-shrink-0">
+                        <svg class="w-8 h-8 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold">גמישות היא שם המשחק</h4>
+                        <p class="text-gray-300">כל אחד משלושת החלקים בכותרת הוא אופציונלי. אפשר ליצור לולאה ללא אתחול, תנאי או קידום. עם זאת, יש להשאיר את הנקודה-פסיק (;) ביניהם. למשל: <code>for ( ; ; )</code> היא לולאה אינסופית חוקית.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 6: Live Simulation -->
+        <section id="simulation">
+            <h2 class="text-3xl font-bold mb-6 text-center text-orange-400">6. הדמיה חיה: איך הלולאה באמת עובדת</h2>
+            <div class="glass-card rounded-xl p-6 md:p-8 shadow-lg">
+                <div class="text-center mb-6">
+                    <p class="mb-4 text-lg text-gray-300">לחצו על הכפתור כדי לראות, צעד אחר צעד, איך לולאת for מדפיסה מספרים זוגיים מ-2 עד 10.</p>
+                    <button id="run-simulation-btn" class="bg-purple-600 hover:bg-purple-700 text-white font-bold py-3 px-6 rounded-lg transition-transform transform hover:scale-105 shadow-lg disabled:bg-gray-500 disabled:cursor-not-allowed">
+‎                        הפעל הדמיה
+                    </button>
+                </div>
+                
+                <!-- Visual representation of the for loop -->
+                <div class="code-block text-lg rounded-md p-4 font-mono mb-6">
+                    <span class="text-purple-400">for</span> (
+                    <span id="sim-init" class="sim-part text-blue-400">int i = 2</span>;
+                    <span id="sim-cond" class="sim-part text-green-400">i <= 10</span>;
+                    <span id="sim-update" class="sim-part text-pink-400">i += 2</span>
+                    ) { ... }
+                </div>
+
+                <!-- Simulation State -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- State & Log -->
+                    <div class="bg-black/20 p-4 rounded-lg">
+                        <h4 class="text-xl font-semibold mb-2 text-gray-300 border-b border-gray-600 pb-2">מצב הלולאה</h4>
+                        <div id="sim-variable-display" class="font-mono text-2xl h-10 flex items-center">
+                           <span class="text-gray-500">i = ?</span>
+                        </div>
+                        <h4 class="text-xl font-semibold mt-4 mb-2 text-gray-300 border-b border-gray-600 pb-2">יומן אירועים (מה קורה עכשיו)</h4>
+                        <div id="sim-log-container" class="space-y-2 text-gray-400 pr-2">
+                           <p id="sim-log" class="text-gray-500">מחכה להפעלה...</p>
+                        </div>
+                    </div>
+
+                    <!-- Output -->
+                    <div id="sim-output-box" class="bg-black/20 p-4 rounded-lg sim-part">
+                         <h4 class="text-xl font-semibold mb-2 text-gray-300 border-b border-gray-600 pb-2">פלט</h4>
+                         <div id="simulation-output" class="min-h-[160px] flex justify-start items-start gap-4 flex-wrap font-mono text-2xl pt-2">
+                            <!-- Numbers will appear here -->
+                         </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="text-center p-8 text-gray-500">
+        <p>נבנה כדי להפוך את Java לפשוטה יותר.</p>
+        <p class="mt-2 text-sm">כל הזכויות שמורות לאריאל קלפנר מומחה לטכנופדגוגיה ושילוב בינה מלאכותית בחינוך.</p>
+    </footer>
+    
+‎    <!-- קישור לקובץ הסקריפט החיצוני -->
+    <script src="script.js"></script>
+</body>
+</html>
+
+
